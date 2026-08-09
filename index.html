@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birthday Platformer Game</title>
+    <link rel="stylesheet" href="/src/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Nhạc nền Lofi Chill nhẹ nhàng -->
+    <audio id="bgm-audio" loop src="https://cdn.pixabay.com/audio/2022/05/27/audio_1808fbf07a.mp3"></audio>
+
+    <!-- Intro Sequence Overlay -->
+    <div id="intro-overlay">
+      <div id="intro-scene-0" class="intro-scene active">
+        <button id="pre-start-btn">▶</button>
+      </div>
+      <div id="intro-scene-1" class="intro-scene">
+        <p>"Thời gian trôi qua nhanh thật... Lại thêm một năm trôi qua, và hôm nay là ngày đặc biệt của Nhung."</p>
+      </div>
+      <div id="intro-scene-2" class="intro-scene">
+        <div class="intro-visual">🍳🪴☀️</div>
+        <p>"Ở tuổi trưởng thành, những món quà đắt đỏ đôi khi không bằng một chút tâm tư và sự chân thành tự tay chuẩn bị."</p>
+      </div>
+      <div id="intro-scene-3" class="intro-scene">
+        <div class="intro-visual tray-visual">🍽️</div>
+        <p>"Một chiếc bánh sinh nhật nhỏ gọn, gom nhặt từng nguyên liệu tử tế nhất đang chờ bạn hoàn thiện."</p>
+      </div>
+      <div id="intro-scene-4" class="intro-scene">
+        <p>"Cùng dành ra vài phút chill chill để hoàn tất món quà này nhé."</p>
+        <button id="start-game-btn">Bắt đầu thôi</button>
+      </div>
+    </div>
+
+    <div id="game-container"></div>
+    
+    <!-- UI Overlay for mysterious descriptions -->
+    <div id="dialog-overlay" class="hidden">
+      <div class="dialog-box">
+        <h2 id="dialog-title">Item Name</h2>
+        <p id="dialog-text">Mysterious description goes here...</p>
+        <button id="dialog-btn">Tiếp tục</button>
+      </div>
+    </div>
+
+    <!-- UI Overlay for victory -->
+    <div id="victory-overlay" class="hidden">
+      <div class="victory-box">
+        <h1>🎉 Chúc Mừng Sinh Nhật Nhung! 🎉</h1>
+        <p>Bánh đã sẵn sàng! Chúc Nhung tuổi mới thật nhiều niềm vui và luôn đáng yêu nhé! 🎂💖</p>
+      </div>
+    </div>
+
+    <!-- UI for collected items status -->
+    <div id="status-ui">
+      Nguyên liệu: <span id="item-count">0</span> / 4
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

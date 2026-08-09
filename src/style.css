@@ -1,0 +1,212 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: #ffe6f0; /* Cute light pink background */
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+#game-container {
+  box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 4px solid #ffb6c1;
+}
+
+/* Status UI */
+#status-ui {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 10px 20px;
+  border-radius: 15px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ff69b4;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border: 2px solid #ffb6c1;
+  z-index: 10;
+}
+
+/* Overlays */
+.hidden {
+  display: none !important;
+}
+
+#dialog-overlay, #victory-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+}
+
+.dialog-box, .victory-box {
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  text-align: center;
+  max-width: 400px;
+  box-shadow: 0 10px 25px rgba(255, 105, 180, 0.4);
+  border: 4px solid #ff69b4;
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.dialog-box h2 {
+  color: #ff1493;
+  margin-bottom: 15px;
+  font-size: 1.8rem;
+}
+
+.dialog-box p {
+  color: #555;
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+.victory-box h1 {
+  color: #ff1493;
+  margin-bottom: 20px;
+  font-size: 2.2rem;
+}
+
+.victory-box p {
+  color: #555;
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+button {
+  background-color: #ff69b4;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Nunito', sans-serif;
+  box-shadow: 0 4px 10px rgba(255, 105, 180, 0.3);
+}
+
+button:hover {
+  background-color: #ff1493;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(255, 20, 147, 0.4);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Intro Overlay */
+#intro-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #1a1a1a;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 1s ease, background-color 1.5s ease;
+}
+
+.intro-scene {
+  position: absolute;
+  max-width: 800px;
+  text-align: center;
+  padding: 40px;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+  pointer-events: none;
+}
+
+.intro-scene.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.intro-scene p {
+  color: #fff;
+  font-size: 1.8rem;
+  line-height: 1.8;
+  font-weight: 400;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.intro-visual {
+  font-size: 6rem;
+  margin-bottom: 30px;
+  animation: float 4s ease-in-out infinite;
+}
+
+.tray-visual {
+  font-size: 8rem;
+  opacity: 0.6;
+  filter: drop-shadow(0 10px 15px rgba(255,255,255,0.2));
+}
+
+#start-game-btn {
+  margin-top: 30px;
+  background-color: transparent;
+  border: 2px solid #ffb6c1;
+  color: #ffb6c1;
+  font-size: 1.2rem;
+  padding: 12px 30px;
+  box-shadow: none;
+}
+
+#pre-start-btn {
+  background-color: transparent;
+  border: 3px solid #ffb6c1;
+  color: #ffb6c1;
+  font-size: 2rem;
+  width: 70px;
+  height: 70px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: none;
+  margin: 0 auto;
+}
+
+#start-game-btn:hover, #pre-start-btn:hover {
+  background-color: #ffb6c1;
+  color: #1a1a1a;
+  box-shadow: 0 0 20px rgba(255, 182, 193, 0.6);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
